@@ -1,0 +1,20 @@
+{
+  "sampling_interval_s": 1.0,
+  "max_gap_s": 3.0,
+  "breathing_hz": {
+    "min": 0.2,
+    "max": 0.5,
+    "max_delta": 0.15
+  },
+  "heart_bpm": {
+    "min": 60,
+    "max": 100,
+    "max_delta": 25
+  },
+  "stuck": {
+    "min_repeats": 8
+  },
+  "firmware": {
+    "expected": "v1.2.3"
+  }
+}

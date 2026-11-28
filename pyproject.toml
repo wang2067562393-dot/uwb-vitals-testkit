@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uwb-vitals-testkit"
+version = "0.1.0"
+description = "UWB 生命体征串口日志自动化测试与报告工具（解析 / 规格校验 / 异常检测 / 报告）"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "wangliyu" }]
+keywords = ["uwb", "testing", "serial-log", "pytest", "quality-assurance"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=5"]
+
+[project.scripts]
+uwb-vitals = "uwb_vitals.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+markers = [
+    "smoke: 冒烟测试（快速）",
+    "regression: 回归测试",
+    "slow: 慢测试",
+]
